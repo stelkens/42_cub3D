@@ -1,0 +1,66 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3D.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
+/*   Updated: 2026/04/15 15:15:42 by tstelken         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUB3D_H
+# define CUB3D_H
+
+# define ERR_WRONG_TYP "Wrong type identifier\n"
+# define ERR_DOUBLE_IN "Type identifier should be only one time in file\n"
+# define ERR_COLOR_R "Color RGB must be in range [0-225]\n"
+# define ERR_MALLOC "Allocation Fail\n"
+
+
+# include "libft.h"
+# include "stdio.h" //test
+# include <fcntl.h>
+
+// typedef enum e_map_status
+// {
+// 	BEFORE,
+// 	IN,
+// 	AFTER,
+// }	t_map_status;
+
+typedef enum e_typ_dir
+{
+	NORD,
+	SOUTH,
+	WEST,
+	EAST,
+}	t_typ_dir;
+
+typedef struct s_data
+{
+	char		*tmp_line;
+	int			parsing_fd;
+	int			color_f;
+	int			color_c;
+	char		*texture_n;
+	char		*texture_w;
+	char		*texture_s;
+	char		*texture_e;
+	int			map_start;
+	int			finish_parsing;
+	char		**map;
+}				t_data;
+
+/*______________PROTOTYPES______________*/
+
+/*check_input.c*/
+void	clear_data(t_data *data, char *msg);
+void	arg_check(int argc, char **argv, t_data *data);
+void	check_file(char *file, t_data *data);
+
+/*pase_file.c*/
+void	parse_line(char *line, t_data *data);
+
+#endif
