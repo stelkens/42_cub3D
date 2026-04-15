@@ -1,0 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/10 11:34:33 by tstelken          #+#    #+#             */
+/*   Updated: 2026/04/15 15:34:12 by tstelken         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3D.h"
+
+int	main(int argc, char **argv)
+{
+	t_data	data;
+
+	ft_bzero(&data, sizeof(data));
+	arg_check(argc, argv, &data);
+	check_file(argv[1], &data);
+	if (!data.finish_parsing)
+		return (1);
+	ft_printf("dachfarbe = %d / %X in hex\nbodenfarbe = %d / %X in hex\n",
+		data.color_c, (unsigned int)data.color_c, data.color_f, (unsigned int)data.color_f);
+	if (data.texture_n)
+		ft_printf("noth path: %s\n", data.texture_n);
+	if (data.texture_e)
+		ft_printf("east path: %s\n", data.texture_e);
+	if (data.texture_s)
+		ft_printf("south path: %s\n", data.texture_s);
+	if (data.texture_n)
+		ft_printf("west path: %s\n", data.texture_w);
+	clear_data(&data, NULL);
+	return (0);
+}
