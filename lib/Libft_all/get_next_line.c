@@ -5,99 +5,123 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/15 09:01:31 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/15 14:57:44 by tstelken         ###   ########.fr       */
+/*   Created: 2025/08/11 11:19:49 by tstelken          #+#    #+#             */
+/*   Updated: 2025/08/12 11:37:00 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
-static char	*read_join(int fd, char *all)
-{
-	char	buffer[BUFFER_SIZE + 1];
-	int		bytes;
-	char	*tmp;
-
-	bytes = 1;
-	while (!ft_strchr(all, '\n') && bytes > 0)
-	{
-		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes < 0)
-			return (free(all), NULL);
-		buffer[bytes] = '\0';
-		tmp = ft_strjoin(all, buffer);
-		if (!tmp)
-			return (free(all), NULL);
-		free(all);
-		all = tmp;
-	}
-	return (all);
-}
-
-static char	*extract_line(char *all)
-{
-	char	*line;
-	int		i;
-
-	if (!all || !all[0])
-		return (NULL);
-	i = 0;
-	while (all[i] && all[i] != '\n')
-		i++;
-	line = malloc(i + (all[i] == '\n') + 1);
-	if (!line)
-		return (free(all), NULL);
-	i = 0;
-	while (all[i] && all[i] != '\n')
-	{
-		line[i] = all[i];
-		i++;
-	}
-	if (all[i] == '\n')
-		line[i++] = '\n';
-	line[i] = '\0';
-	return (line);
-}
-
-static char	*reset_all(char *all)
-{
-	char	*new;
-	int		i;
-	int		j;
-
-	i = 0;
-	while (all[i] && all[i] != '\n')
-		i++;
-	if (!all[i])
-		return (free(all), NULL);
-	new = malloc(ft_strlen(all) - i + 1);
-	if (!new)
-		return (free(all), NULL);
-	i++;
-	j = 0;
-	while (all[i])
-		new[j++] = all[i++];
-	new[j] = '\0';
-	free(all);
-	return (new);
-}
+static char	*ft_join(char *line, char *s2, char *mode);
+static char	*ft_read(int fd, char *line, char *rest, char *buffer_text);
+static char	*ft_cut(char *text, char *rest, char *buffer);
 
 char	*get_next_line(int fd)
 {
-	static char	*all;
+	static char	rest[BUFFER_SIZE];
 	char		*line;
+	char		*buffer_text;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd == 1 || fd == 2 || BUFFER_SIZE <= 0)
 		return (NULL);
-	all = read_join(fd, all);
-	if (!all)
-		return (NULL);
-	line = extract_line(all);
-	all = reset_all(all);
-	if (!line)
+	if (ft_strchr(rest, '\n') != NULL)
 	{
-		free(all);
-		all = NULL;
+		line = ft_cut(NULL, rest, NULL);
+		return (line);
 	}
+	line = NULL;
+	if (rest[0] != '\0')
+	{
+		line = ft_join(line, rest, "f");
+		rest[0] = '\0';
+		if (!line)
+			return (NULL);
+	}
+	buffer_text = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
+	line = ft_read(fd, line, rest, buffer_text);
+	free (buffer_text);
 	return (line);
+}
+
+static char	*ft_join(char *line, char *s2, char *mode)
+{
+	char	*temp;
+
+	if (*mode == 'f')
+		line = ft_strdup(s2);
+	else if (*mode == 'b' || *mode == 'o')
+	{
+		if (!line)
+		{
+			line = ft_strdup(s2);
+			return (line);
+		}
+		temp = ft_strdup(line);
+		free (line);
+		if (!temp)
+			return (NULL);
+		line = ft_strjoin(temp, s2);
+		if (*mode == 'b')
+			free (s2);
+		free (temp);
+	}
+	if (!line)
+		return (NULL);
+	return (line);
+}
+
+static char	*ft_read(int fd, char *line, char *rest, char *buffer_text)
+{
+	int		bytes;
+
+	bytes = 1;
+	while (bytes > 0)
+	{
+		bytes = read(fd, buffer_text, BUFFER_SIZE);
+		if ((bytes < 0) || (bytes == 0 && !line))
+		{
+			free (line);
+			return (NULL);
+		}
+		else if (bytes == 0)
+			return (line);
+		buffer_text[bytes] = 0;
+		if (ft_strchr(buffer_text, '\n') != NULL)
+			return (ft_cut (line, rest, buffer_text));
+		else
+			line = ft_join (line, buffer_text, "o");
+		if (!line)
+			return (NULL);
+	}
+	return (NULL);
+}
+
+static char	*ft_cut(char *text, char *rest, char *buffer)
+{
+	char	*temp;
+	char	*new;
+	int		len;
+
+	len = 0;
+	if (!buffer)
+		temp = ft_strdup(rest);
+	if (buffer)
+		temp = ft_strdup(buffer);
+	if (!temp)
+		return (NULL);
+	while (temp[len] != '\n')
+		len++;
+	ft_strlcpy(rest, ft_strchr(temp, '\n') + 1, BUFFER_SIZE);
+	new = (char *)malloc((len + 2) * sizeof(char));
+	if (!new)
+	{
+		free (temp);
+		return (NULL);
+	}
+	ft_strlcpy(new, temp, len + 2);
+	free (temp);
+	if (text)
+		new = ft_join (text, new, "b");
+	return (new);
 }

@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:33 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/18 09:23:07 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/18 16:07:29 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,11 @@ int	main(int argc, char **argv)
 		ft_printf("south path: %s\n", data.texture_s);
 	if (data.texture_n)
 		ft_printf("west path: %s\n", data.texture_w);
-	printf("map:\n%s\n", data.str_map);
+	int i = 0;
+	while (data.map[i])
+	{
+		printf("%s\n",data.map[i++]);
+	}
 	clear_data(&data, NULL);
 	return (0);
 }

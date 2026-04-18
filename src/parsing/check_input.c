@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:41 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/18 08:58:23 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/18 17:10:01 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ void	clear_data(t_data *data, char *msg)
 	free(data->texture_s);
 	free(data->texture_w);
 	free(data->texture_n);
-	free(data->str_map);
 	if (data->map)
 		ft_free_array(&data->map);
 	exit (EXIT_FAILURE);
@@ -65,16 +64,12 @@ void	check_file(char *file, t_data *data)
 	while (data->tmp_line && !data->finish_parsing)
 	{
 		parse_line(data->tmp_line, data);
+		if (data->finish_parsing)
+			return ;
 		free(data->tmp_line);
 		data->tmp_line = NULL;
 		data->tmp_line = get_next_line(data->parsing_fd);
-		if (!data->tmp_line)
-		{
-			if (data->finish_parsing == 0)
-				clear_data(data, "Informations in file are missing\n");
-			else
-				return ;
-		}
 	}
-	return ;
+	if (!data->tmp_line && !data->finish_parsing)
+		clear_data(data, "Color or textures are missing\n");
 }
