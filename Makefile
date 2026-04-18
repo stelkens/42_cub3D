@@ -3,6 +3,8 @@
 
 SRC_PARSING = $(addprefix src/parsing/,		check_input.c		\
 											parse_file.c		\
+											parse_map.c			\
+											helper.c			\
 															)
 
 SRC = $(addprefix src/, main.c)	$(SRC_PARSING)	\

@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:31 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/15 15:48:08 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/17 11:53:03 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,21 +115,23 @@ void	parse_line(char *line, t_data *data)
 	int	i;
 
 	i = 0;
-	// if (data->map_start)
-	// 	parse_map(data, line);
-	while (line[i] && line[i] == ' ')
-		i++;
-	if (line[i] && line[i] == '\n')
-		return ;
-	if (line[i])
+	prep_map_parse(data, line);
+	if (!data->finish_parsing)
 	{
-		if (line[i] == 'F' || line[i] == 'C')
+		while (line[i] && line[i] == ' ')
+			i++;
+		if (line[i] && line[i] == '\n')
+			return ;
+		if (line[i])
 		{
-			if (line[i + 1] && line[i + 1] != ' ')
-				clear_data(data, ERR_WRONG_TYP);
-			parse_color(data, line + i + 1, line[i]);
+			if (line[i] == 'F' || line[i] == 'C')
+			{
+				if ((line[i + 1] && line[i + 1] != ' ') || !line[i + 1])
+					clear_data(data, ERR_WRONG_TYP);
+				parse_color(data, line + i + 1, line[i]);
+			}
+			else
+				parse_texture(data, line + i);
 		}
-		else
-			parse_texture(data, line + i);
 	}
 }

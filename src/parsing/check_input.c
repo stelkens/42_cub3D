@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:41 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/15 14:38:17 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/17 11:45:09 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	check_file(char *file, t_data *data)
 	if (data->parsing_fd == -1)
 		clear_data(data, "File doen't open\n");
 	data->tmp_line = get_next_line(data->parsing_fd);
-	while (data->tmp_line)
+	while (data->tmp_line && !data->finish_parsing)
 	{
 		parse_line(data->tmp_line, data);
 		free(data->tmp_line);

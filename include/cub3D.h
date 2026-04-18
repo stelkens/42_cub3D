@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/15 15:15:42 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:03:49 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,11 @@
 # include "stdio.h" //test
 # include <fcntl.h>
 
-// typedef enum e_map_status
+// typedef enum e_map_parse
 // {
 // 	BEFORE,
 // 	IN,
-// 	AFTER,
-// }	t_map_status;
+// }	t_map_parse;
 
 typedef enum e_typ_dir
 {
@@ -40,18 +39,18 @@ typedef enum e_typ_dir
 
 typedef struct s_data
 {
-	char		*tmp_line;
-	int			parsing_fd;
-	int			color_f;
-	int			color_c;
-	char		*texture_n;
-	char		*texture_w;
-	char		*texture_s;
-	char		*texture_e;
-	int			map_start;
-	int			finish_parsing;
-	char		**map;
-}				t_data;
+	char			*tmp_line;
+	int				parsing_fd;
+	int				color_f;
+	int				color_c;
+	char			*texture_n;
+	char			*texture_w;
+	char			*texture_s;
+	char			*texture_e;
+	int				finish_parsing;
+	char			*str_map;
+	char			**map;
+}					t_data;
 
 /*______________PROTOTYPES______________*/
 
@@ -60,7 +59,10 @@ void	clear_data(t_data *data, char *msg);
 void	arg_check(int argc, char **argv, t_data *data);
 void	check_file(char *file, t_data *data);
 
-/*pase_file.c*/
+/*parse_file.c*/
 void	parse_line(char *line, t_data *data);
+
+/*parse_map.c*/
+void	prep_map_parse(t_data *data, char *line);
 
 #endif

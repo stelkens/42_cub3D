@@ -1,0 +1,38 @@
+# Objektdateien
+*.o
+*.so
+*.out
+*.exe
+*.elf
+*.a
+
+# Program-Binary
+cube3D
+
+#temporary & backup files
+*~
+*.swp
+*.backup
+*.tmp
+
+#build
+build/
+
+#Test
+test/
+info/
+test*
+
+#Libarys
+*.a
+
+#vscode
+.vscode/
+.settings/
+*.code-workspace
+
+#debug
+*.gdb
+*.gdb_history
+
+*.pdf
