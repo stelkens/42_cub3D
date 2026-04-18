@@ -7,7 +7,7 @@
 *.a
 
 # Program-Binary
-cube3D
+cub3D
 
 #temporary & backup files
 *~

@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/17 12:03:49 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/18 10:22:29 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,5 +64,9 @@ void	parse_line(char *line, t_data *data);
 
 /*parse_map.c*/
 void	prep_map_parse(t_data *data, char *line);
+void	parse_map(t_data *data, char *line);
+
+/*helper.c*/
+int		map_content(t_data *data, char *line);
 
 #endif
