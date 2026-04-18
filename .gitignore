@@ -21,7 +21,6 @@ build/
 #Test
 test/
 info/
-test*
 
 #Libarys
 *.a
@@ -32,7 +31,6 @@ test*
 *.code-workspace
 
 #debug
-*.gdb
 *.gdb_history
 
 *.pdf
