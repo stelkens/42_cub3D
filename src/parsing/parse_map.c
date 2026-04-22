@@ -6,16 +6,15 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:49:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/18 16:38:57 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/22 16:07:14 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
-
-// baue ein char** aus map
+//check ob mehrere oder kein Player
 // flood fill. kein 0 oder player darf ' ' oder '\n' oder '\0' bruehen (keine offene karte)
 
-/*copies previews map parts and adds the new line
+/*copies map parts from the read line and adds the new line
 without the '\n' character to it*/
 static void	extend_map(char **map, int count, char *line, t_data *data)
 {
@@ -38,8 +37,35 @@ static void	extend_map(char **map, int count, char *line, t_data *data)
 	data->map = tmp;
 }
 
-/*if map is valid, copies line by line in data->map
-so that the map is safed as char** without '\n' characters */
+static void	check_player(t_data *data)
+{
+	int	i;
+	int	j;
+	char	**map;
+
+	i = -1;
+	map = data->map;
+	while (map[++i])
+	{
+		if (found_p(data, map[i], i))
+		{
+			j = 0;
+			while (map[i][j])
+			{
+				if (map[i][j] == 'N'|| map[i][j] == 'S' || map[i][j] == 'E'
+					|| map[i][j] == 'W')
+					data->p_pos_j = j;
+				++j;
+			}
+		}
+	}
+	if (!data->p_pos_i)
+		clear_data(data, "No player in map\n");
+}
+
+/*copies line by line in data->map, so that the map is safed as
+char** without '\n' characters. If empty line or wrong character
+in map = error */
 static void	parse_map(t_data *data)
 {
 	int		count;
@@ -53,12 +79,13 @@ static void	parse_map(t_data *data)
 	}
 	if (data->tmp_line)
 		clear_data(data, "Empty line in map or line after map\n");
+	check_player(data);
 	data->finish_parsing = 1;
 }
 
 /*checks if all textures and colors are parsed. If so
 it jumps over spaces and \n until it findes the line
-where the map should start*/
+where the map should start and calls parse_map function*/
 void	prep_map_parse(t_data *data, char *line)
 {
 	int	i;

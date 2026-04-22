@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 09:25:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/18 16:03:19 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/22 16:03:18 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,22 @@ int	map_content(t_data *data, char *line)
 		return (1);
 	else
 		clear_data(data, "Unknown character in map\n");
+	return (0);
+}
+
+int	found_p(t_data *data, char *line, int i)
+{
+	while (*line)
+	{
+		if (ft_strchr("NEWS", *line))
+		{
+			if (data->p_pos_i)
+				clear_data(data, "Multiple Player in map\n");
+			data->p_pos_i = i;
+			return (1);
+		}
+		else
+			++line;
+	}
 	return (0);
 }

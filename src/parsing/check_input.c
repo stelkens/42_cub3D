@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:41 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/18 17:10:01 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/22 13:10:07 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,12 @@ void	arg_check(int argc, char **argv, t_data *data)
 
 void	check_file(char *file, t_data *data)
 {
+	data->parsing_fd = open(file, O_DIRECTORY);
+	if (data->parsing_fd >= 0)
+	{
+		close(data->parsing_fd);
+		clear_data(data, "Program is followed by a directoy not a file\n");
+	}
 	data->parsing_fd = open(file, O_RDONLY);
 	if (data->parsing_fd == -1)
 		clear_data(data, "File doen't open\n");

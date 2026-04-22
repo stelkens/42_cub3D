@@ -6,13 +6,14 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/18 16:18:18 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/22 16:03:00 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
+# define O_DIRECTORY 020000000
 # define ERR_WRONG_TYP "Wrong type identifier\n"
 # define ERR_DOUBLE_IN "Type identifier should be only one time in file\n"
 # define ERR_COLOR_R "Color RGB must be in range [0-225]\n"
@@ -49,6 +50,8 @@ typedef struct s_data
 	char			*texture_e;
 	int				finish_parsing;
 	char			**map;
+	int				p_pos_i;
+	int				p_pos_j;
 }					t_data;
 
 /*______________PROTOTYPES______________*/
@@ -67,5 +70,6 @@ void	prep_map_parse(t_data *data, char *line);
 
 /*helper.c*/
 int		map_content(t_data *data, char *line);
+int	found_p(t_data *data, char *line, int i);
 
 #endif
