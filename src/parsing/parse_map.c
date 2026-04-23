@@ -6,13 +6,11 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:49:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 13:13:27 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 14:50:12 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
-//check ob mehrere oder kein Player
-// flood fill. kein 0 oder player darf ' ' oder '\0' bruehen (keine offene karte)
 
 /*copies map parts from the read line and adds the new line
 without the '\n' character to it*/
@@ -37,6 +35,9 @@ static void	extend_map(char **map, int count, char *line, t_data *data)
 	data->map = tmp;
 }
 
+/*checks if a player is in the map and
+adds the position to the structs. Error
+if no or multiple player are in the map*/
 static void	check_player(t_data *data)
 {
 	int		i;
@@ -49,7 +50,7 @@ static void	check_player(t_data *data)
 	map = data->map;
 	while (map[++i])
 	{
-		if (found_p(data, map[i], i))
+		if (found_p(data, map[i], i, found))
 		{
 			found = 1;
 			j = 0;
@@ -66,25 +67,34 @@ static void	check_player(t_data *data)
 		clear_data(data, "No player in map\n");
 }
 
-static void	check_map(t_data *data, char **map)
+/*checks if map is surounded by walls and not leaking.
+Error if map is open or if a hole is in the map*/
+static void	check_map(t_data *data)
 {
-	int	i;
-	int	j;
+	int		i;
+	int		j;
+	char	**cp_map;
 
+	data->cp_map = ft_strdup_ary((const char **)data->map);
+	if (!data->cp_map)
+		clear_data(data, ERR_MALLOC);
+	cp_map = data->cp_map;
 	i = -1;
-	while (map[++i])
+	while (cp_map[++i])
 	{
-		if (ft_strchr(map[i], '0') || i == data->p_pos_i)
+		if (ft_strchr(cp_map[i], '0') || i == data->p_pos_i)
 		{
 			j = 0;
-			while (map[i][j])
+			while (cp_map[i][j])
 			{
-				if (map[i][j] == '0' || ft_strchr("NEWS", map[i][j]))
-					is_open(data, map, i, j);
+				if (cp_map[i][j] == '0' || ft_strchr("NEWS", cp_map[i][j]))
+					is_open(data, cp_map, i, j);
 				++j;
 			}
 		}
 	}
+	ft_free_array(&data->cp_map);
+	data->cp_map = NULL;
 }
 
 /*copies line by line in data->map, so that the map is safed as
@@ -101,10 +111,11 @@ static void	parse_map(t_data *data)
 		count++;
 		data->tmp_line = get_next_line(data->parsing_fd);
 	}
+	data->map_hight = count;
 	if (data->tmp_line)
 		clear_data(data, "Empty line in map or line after map\n");
 	check_player(data);
-	check_map(data, data->map);
+	check_map(data);
 	data->finish_parsing = 1;
 }
 

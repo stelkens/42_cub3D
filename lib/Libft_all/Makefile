@@ -6,11 +6,11 @@
 #    By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/26 17:16:10 by tstelken          #+#    #+#              #
-#    Updated: 2025/12/02 19:02:24 by tstelken         ###   ########.fr        #
+#    Updated: 2026/04/23 14:21:48 by tstelken         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRC_FT = $(addprefix ft_, $(addsuffix .c, isquote atol_flow atoll atol read_pipe strcmp free_three_ary free_ary_count free_array isalpha isdigit isalnum isascii isprint isspace strlen memset bzero memcpy memmove strlcpy strlcat toupper tolower strchr strcmp strrchr strncmp memchr memcmp strnstr atoi calloc strdup substr strjoin strtrim split itoa strmapi striteri putchar_fd putstr_fd putendl_fd putnbr_fd printf putstr_p putnum_p puthex_p))
+SRC_FT = $(addprefix ft_, $(addsuffix .c, strdup_ary isquote atol_flow atoll atol read_pipe strcmp free_three_ary free_ary_count free_array isalpha isdigit isalnum isascii isprint isspace strlen memset bzero memcpy memmove strlcpy strlcat toupper tolower strchr strcmp strrchr strncmp memchr memcmp strnstr atoi calloc strdup substr strjoin strtrim split itoa strmapi striteri putchar_fd putstr_fd putendl_fd putnbr_fd printf putstr_p putnum_p puthex_p))
 
 SRC_OTHER = get_next_line.c
 

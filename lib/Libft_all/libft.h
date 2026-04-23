@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 10:18:35 by tstelken          #+#    #+#             */
-/*   Updated: 2025/12/02 19:02:20 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 14:24:15 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,4 +93,5 @@ long		ft_atol(const char *nptr);
 long long	ft_atoll(const char *nptr);
 bool		ft_atol_flow(const char *nptr);
 int			ft_isquote(int c);
+char		**ft_strdup_ary(const char **s);
 #endif

@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 09:25:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 13:16:25 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 14:27:35 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,13 +29,13 @@ int	map_content(t_data *data, char *line)
 	return (0);
 }
 
-int	found_p(t_data *data, char *line, int i)
+int	found_p(t_data *data, char *line, int i, int found)
 {
 	while (*line)
 	{
 		if (ft_strchr("NEWS", *line))
 		{
-			if (data->p_pos_i)
+			if (found)
 				clear_data(data, "Multiple Player in map\n");
 			data->p_pos_i = i;
 			return (1);
@@ -46,8 +46,8 @@ int	found_p(t_data *data, char *line, int i)
 	return (0);
 }
 
-/*checks if above, left, right or under the position is
-a space or '\0'. If so return 1 = map is open*/
+/*checks if above, left, right or under a '0' is
+a space or '\0'. is open*/
 void	is_open(t_data *data, char **map, int i, int j)
 {
 	if (map[i][j] == ' ' || !map[i][j])

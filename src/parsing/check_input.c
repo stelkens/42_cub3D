@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:41 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/22 13:10:07 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 14:42:46 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,8 @@ void	clear_data(t_data *data, char *msg)
 	free(data->texture_n);
 	if (data->map)
 		ft_free_array(&data->map);
+	if (data->cp_map)
+		ft_free_array(&data->cp_map);
 	exit (EXIT_FAILURE);
 }
 

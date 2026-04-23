@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 13:16:04 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 14:28:25 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ typedef struct s_data
 	char			*texture_e;
 	int				finish_parsing;
 	char			**map;
+	char			**cp_map;
+	int				map_hight;
 	int				p_pos_i;
 	int				p_pos_j;
 }					t_data;
@@ -71,7 +73,7 @@ void	prep_map_parse(t_data *data, char *line);
 
 /*helper.c*/
 int		map_content(t_data *data, char *line);
-int		found_p(t_data *data, char *line, int i);
+int		found_p(t_data *data, char *line, int i, int found);
 void	is_open(t_data *data, char **map, int i, int j);
 
 #endif
