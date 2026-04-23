@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 16:03:22 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 16:24:44 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,11 @@ void	is_open(t_data *data, char **map, int i, int j);
 /*______________DIR-RENDERING_____________*/
 /*win_init.c*/
 void	win_init(t_data *data);
+
+/*render.c*/
+
+void	render_background(t_data *data);
+
 /*events.c*/
 int		close_handle(t_data *data);
 

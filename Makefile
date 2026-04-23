@@ -9,6 +9,7 @@ SRC_PARSING = $(addprefix src/parsing/,		check_input.c		\
 
 SRC_RENDERING = $(addprefix src/rendering/,	events.c		\
 											win_init.c		\
+											render.c		\
 															)
 
 SRC = $(addprefix src/, main.c)	$(SRC_PARSING)	\
