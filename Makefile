@@ -7,14 +7,20 @@ SRC_PARSING = $(addprefix src/parsing/,		check_input.c		\
 											helper.c			\
 															)
 
+SRC_RENDERING = $(addprefix src/rendering/,	events.c		\
+											win_init.c		\
+															)
+
 SRC = $(addprefix src/, main.c)	$(SRC_PARSING)	\
-								#$(SRC_SIGNALS)
+								$(SRC_RENDERING)
 
 OBJ := $(SRC:src/%.c=build/%.o)
 
 NAME = cub3D
 
-CFLAGS = -Wall -Wextra -Werror  -Ilib/Libft_all -Iinclude
+MINILIBFLAGS = -Llib/minilibx-linux -lmlx_Linux -lXext -lX11 -lm
+
+CFLAGS = -Wall -Wextra -Werror  -Ilib/Libft_all -Iinclude 
 
 DFLAG = -g
 
@@ -26,7 +32,7 @@ all: $(NAME)
 
 
 $(NAME): $(OBJ) $(LIB)
-		$(CC) $(OBJ) $(LIB) -o $(NAME)
+		$(CC) $(OBJ) $(LIB) $(MINILIBFLAGS) -o $(NAME)
 
 build/%.o: src/%.c include/cub3D.h
 		@mkdir -p $(dir $@)

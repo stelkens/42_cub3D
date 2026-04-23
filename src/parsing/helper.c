@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 09:25:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 14:27:35 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 15:01:20 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ int	found_p(t_data *data, char *line, int i, int found)
 	return (0);
 }
 
-/*checks if above, left, right or under a '0' is
-a space or '\0'. is open*/
+/*Flood fill from 0: checks if above, left, right or under a '0' is
+a space or '\0' -> if so = error*/
 void	is_open(t_data *data, char **map, int i, int j)
 {
 	if (map[i][j] == ' ' || !map[i][j])

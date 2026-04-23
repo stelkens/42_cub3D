@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:41 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 14:42:46 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 16:20:49 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,10 @@ void	clear_data(t_data *data, char *msg)
 		ft_free_array(&data->map);
 	if (data->cp_map)
 		ft_free_array(&data->cp_map);
+	mlx_destroy_image(data->mlx_ptr, data->img.img_ptr);
+	mlx_destroy_window(data->mlx_ptr, data->mlx_win);
+	mlx_destroy_display(data->mlx_ptr);
+	free(data->mlx_ptr);
 	exit (EXIT_FAILURE);
 }
 

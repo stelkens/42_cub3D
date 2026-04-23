@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:49:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 14:50:12 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 14:59:48 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static void	check_player(t_data *data)
 }
 
 /*checks if map is surounded by walls and not leaking.
-Error if map is open or if a hole is in the map*/
+Error if map is open or if there is a hole in the map*/
 static void	check_map(t_data *data)
 {
 	int		i;
@@ -99,7 +99,7 @@ static void	check_map(t_data *data)
 
 /*copies line by line in data->map, so that the map is safed as
 char** without '\n' characters. If empty line or wrong character
-in map = error */
+in map exit on error */
 static void	parse_map(t_data *data)
 {
 	int		count;

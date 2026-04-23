@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:33 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 14:55:04 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 16:13:05 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,13 @@ int	main(int argc, char **argv)
 	t_data	data;
 
 	ft_bzero(&data, sizeof(data));
+	win_init(&data);
 	arg_check(argc, argv, &data);
 	check_file(argv[1], &data);
+	mlx_loop(data.mlx_ptr);
 	if (!data.finish_parsing)
 		return (1);
+	//print content for testing
 	ft_printf("dachfarbe = %d / %X in hex\nbodenfarbe = %d / %X in hex\n",
 		data.color_c, (unsigned int)data.color_c, data.color_f, (unsigned int)data.color_f);
 	if (data.texture_n)
