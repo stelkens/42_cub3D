@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/22 16:03:00 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 13:16:04 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # define ERR_DOUBLE_IN "Type identifier should be only one time in file\n"
 # define ERR_COLOR_R "Color RGB must be in range [0-225]\n"
 # define ERR_MALLOC "Allocation Fail\n"
+# define ERR_MAP_LEAK "Map is not surrounded by walls or has a hole\n"
 
 
 # include "libft.h"
@@ -70,6 +71,7 @@ void	prep_map_parse(t_data *data, char *line);
 
 /*helper.c*/
 int		map_content(t_data *data, char *line);
-int	found_p(t_data *data, char *line, int i);
+int		found_p(t_data *data, char *line, int i);
+void	is_open(t_data *data, char **map, int i, int j);
 
 #endif

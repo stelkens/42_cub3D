@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 09:25:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/22 16:03:18 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 13:16:25 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,23 @@ int	found_p(t_data *data, char *line, int i)
 			++line;
 	}
 	return (0);
+}
+
+/*checks if above, left, right or under the position is
+a space or '\0'. If so return 1 = map is open*/
+void	is_open(t_data *data, char **map, int i, int j)
+{
+	if (map[i][j] == ' ' || !map[i][j])
+		clear_data(data, ERR_MAP_LEAK);
+	if (map[i][j] == '1' || map[i][j] == 'c')
+		return ;
+	map[i][j] = 'c';
+	if (!map[i + 1] || i == 0)
+		clear_data(data, ERR_MAP_LEAK);
+	is_open(data, map, i + 1, j);
+	is_open(data, map, i - 1, j);
+	if (j + 1 == (int)ft_strlen(map[i]) || j == 0)
+		clear_data(data, ERR_MAP_LEAK);
+	is_open(data, map, i, j - 1);
+	is_open(data, map, i, j + 1);
 }

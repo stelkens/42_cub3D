@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:33 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/18 16:07:29 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 11:18:33 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int	main(int argc, char **argv)
 	{
 		printf("%s\n",data.map[i++]);
 	}
+	printf("Player position: x %d| y %d = %c\n", data.p_pos_j, data.p_pos_i, data.map[data.p_pos_i][data.p_pos_j]);
 	clear_data(&data, NULL);
 	return (0);
 }

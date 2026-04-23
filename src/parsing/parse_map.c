@@ -6,13 +6,13 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:49:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/22 16:07:14 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/04/23 13:13:27 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
 //check ob mehrere oder kein Player
-// flood fill. kein 0 oder player darf ' ' oder '\n' oder '\0' bruehen (keine offene karte)
+// flood fill. kein 0 oder player darf ' ' oder '\0' bruehen (keine offene karte)
 
 /*copies map parts from the read line and adds the new line
 without the '\n' character to it*/
@@ -39,28 +39,52 @@ static void	extend_map(char **map, int count, char *line, t_data *data)
 
 static void	check_player(t_data *data)
 {
-	int	i;
-	int	j;
+	int		i;
+	int		j;
+	int		found;
 	char	**map;
 
 	i = -1;
+	found = 0;
 	map = data->map;
 	while (map[++i])
 	{
 		if (found_p(data, map[i], i))
 		{
+			found = 1;
 			j = 0;
 			while (map[i][j])
 			{
-				if (map[i][j] == 'N'|| map[i][j] == 'S' || map[i][j] == 'E'
+				if (map[i][j] == 'N' || map[i][j] == 'S' || map[i][j] == 'E'
 					|| map[i][j] == 'W')
 					data->p_pos_j = j;
 				++j;
 			}
 		}
 	}
-	if (!data->p_pos_i)
+	if (!found)
 		clear_data(data, "No player in map\n");
+}
+
+static void	check_map(t_data *data, char **map)
+{
+	int	i;
+	int	j;
+
+	i = -1;
+	while (map[++i])
+	{
+		if (ft_strchr(map[i], '0') || i == data->p_pos_i)
+		{
+			j = 0;
+			while (map[i][j])
+			{
+				if (map[i][j] == '0' || ft_strchr("NEWS", map[i][j]))
+					is_open(data, map, i, j);
+				++j;
+			}
+		}
+	}
 }
 
 /*copies line by line in data->map, so that the map is safed as
@@ -69,7 +93,7 @@ in map = error */
 static void	parse_map(t_data *data)
 {
 	int		count;
-	
+
 	count = 0;
 	while (data->tmp_line && map_content(data, data->tmp_line))
 	{
@@ -80,6 +104,7 @@ static void	parse_map(t_data *data)
 	if (data->tmp_line)
 		clear_data(data, "Empty line in map or line after map\n");
 	check_player(data);
+	check_map(data, data->map);
 	data->finish_parsing = 1;
 }
 
