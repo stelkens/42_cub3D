@@ -1,27 +1,18 @@
-
 .PHONY: all clean fclean re debug
 
-SRC_PARSING = $(addprefix src/parsing/,		check_input.c		\
-											parse_file.c		\
-											parse_map.c			\
-											helper.c			\
-															)
+SRC_PARSING = src/parsing/check_input.c src/parsing/parse_file.c src/parsing/parse_map.c src/parsing/helper.c
 
-SRC_RENDERING = $(addprefix src/rendering/,	events.c		\
-											win_init.c		\
-											render.c		\
-															)
+SRC_RENDERING = src/rendering/events.c src/rendering/win_init.c src/rendering/render.c src/rendering/raycasting.c src/rendering/render_walls.c src/rendering/movement.c
 
-SRC = $(addprefix src/, main.c)	$(SRC_PARSING)	\
-								$(SRC_RENDERING)
+SRC = src/main.c $(SRC_PARSING) $(SRC_RENDERING)
 
-OBJ := $(SRC:src/%.c=build/%.o)
+OBJ = $(SRC:src/%.c=build/%.o)
 
 NAME = cub3D
 
-MINILIBFLAGS = -Llib/minilibx-linux -lmlx_Linux -lXext -lX11 -lm
+MINILIBFLAGS = -Llib/minilibx-linux -lmlx -lXext -lX11 -lm
 
-CFLAGS = -Wall -Wextra -Werror  -Ilib/Libft_all -Iinclude 
+CFLAGS = -Wall -Wextra -Werror -Ilib/Libft_all -Iinclude
 
 DFLAG = -g
 
@@ -31,24 +22,23 @@ CC = cc
 
 all: $(NAME)
 
-
 $(NAME): $(OBJ) $(LIB)
-		$(CC) $(OBJ) $(LIB) $(MINILIBFLAGS) -o $(NAME)
+	$(CC) $(OBJ) $(LIB) $(MINILIBFLAGS) -o $(NAME)
 
 build/%.o: src/%.c include/cub3D.h
-		@mkdir -p $(dir $@)
-		$(CC) $(CFLAGS) -o $@ -c $<
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -o $@ -c $<
 
 debug: CFLAGS += $(DFLAG)
-debug:	fclean $(NAME)
-		@echo "Debug_Build done"
+debug: fclean $(NAME)
+	@echo "Debug_Build done"
 
 $(LIB):
-		$(MAKE) -C lib/Libft_all CFLAGS="$(CFLAGS)"
+	$(MAKE) -C lib/Libft_all CFLAGS="$(CFLAGS)"
 
 clean:
-		rm -rf build
-		$(MAKE) -C lib/Libft_all clean
+	rm -rf build
+	$(MAKE) -C lib/Libft_all clean
 
 fclean: clean
 	rm -f $(NAME)

@@ -17,3 +17,11 @@ int	close_handle(t_data *data)
 	clear_data(data, NULL);
 	return (0);
 }
+
+// Lou's addings
+int	update_loop(t_data *data)
+{
+	update_player(data);
+	render_walls(data);
+	return (0);
+}
