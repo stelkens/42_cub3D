@@ -127,45 +127,45 @@ typedef struct s_data
 }	t_data;
 
 /* parsing */
-void	clear_data(t_data *data, char *msg);
-void	arg_check(int argc, char **argv, t_data *data);
-void	check_file(char *file, t_data *data);
-void	parse_line(char *line, t_data *data);
-void	prep_map_parse(t_data *data, char *line);
-int		map_content(t_data *data, char *line);
-int		found_p(t_data *data, char *line, int i, int found);
-void	is_open(t_data *data, char **map, int i, int j);
+void		clear_data(t_data *data, char *msg);
+void		arg_check(int argc, char **argv, t_data *data);
+void		check_file(char *file, t_data *data);
+void		parse_line(char *line, t_data *data);
+void		prep_map_parse(t_data *data, char *line);
+int			map_content(t_data *data, char *line);
+int			found_p(t_data *data, char *line, int i, int found);
+void		is_open(t_data *data, char **map, int i, int j);
 
 /* rendering */
-void	win_init(t_data *data);
-void	render_background(t_data *data);
-void	my_pixel_put(t_img *img, int x, int y, int color);
-int		close_handle(t_data *data);
-int		update_loop(t_data *data);
+void		win_init(t_data *data);
+void		render_background(t_data *data);
+void		my_pixel_put(t_img *img, int x, int y, int color);
+int			close_handle(t_data *data);
+int			update_loop(t_data *data);
 
 /* raycasting */
-void	init_player(t_data *data);
-void	calculate_delta_dist(t_ray *ray);
-void	perform_dda(t_data *data, t_ray *ray);
-void	calculate_wall_height(t_data *data, t_ray *ray, int x);
-void	cast_all_rays(t_data *data);
+void		init_player(t_data *data);
+void		calculate_delta_dist(t_ray *ray);
+void		perform_dda(t_data *data, t_ray *ray);
+void		calculate_wall_height(t_data *data, t_ray *ray, int x);
+void		cast_all_rays(t_data *data);
 
 /* raycasting helpers (from split files) */
-void	setup_ray(t_data *data, t_ray *ray, double camera_x);
-void	calculate_step_and_side_dist(t_data *data, t_ray *ray);
-void	calculate_texture_x(t_data *data, t_ray *ray);
+void		setup_ray(t_data *data, t_ray *ray, double camera_x);
+void		calculate_step_and_side_dist(t_data *data, t_ray *ray);
+void		calculate_texture_x(t_data *data, t_ray *ray);
 
 /* render_walls */
-void	render_walls(t_data *data);
-void	draw_textured_wall(t_data *data, t_ray *ray, int x);
-void	load_textures(t_data *data);
+void		render_walls(t_data *data);
+void		draw_textured_wall(t_data *data, t_ray *ray, int x);
+void		load_textures(t_data *data);
 t_texture	get_texture(t_data *data, int side, double wall_x);
 
 /* movement */
-int		handle_keypress(int keycode, t_data *data);
-int		handle_keyrelease(int keycode, t_data *data);
-void	update_player(t_data *data);
-void	move_player(t_data *data, double move_x, double move_y);
-void	rotate_player(t_data *data, double rot_speed);
+int			handle_keypress(int keycode, t_data *data);
+int			handle_keyrelease(int keycode, t_data *data);
+void		update_player(t_data *data);
+void		move_player(t_data *data, double move_x, double move_y);
+void		rotate_player(t_data *data, double rot_speed);
 
 #endif
