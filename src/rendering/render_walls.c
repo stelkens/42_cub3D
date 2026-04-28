@@ -12,64 +12,50 @@
 
 #include "cub3D.h"
 
-void	load_texture(t_data *data, t_texture *tex, char *path)
+typedef struct s_draw
 {
-	tex->img = mlx_xpm_file_to_image(data->mlx_ptr, path, &tex->width, &tex->height);
-	if (!tex->img)
-		clear_data(data, "Failed to load texture\n");
-	tex->addr = mlx_get_data_addr(tex->img, &tex->bpp, &tex->line_len, &tex->endian);
-}
+	t_texture	tex;
+	int			x;
+	int			start;
+	int			end;
+	int			tex_x;
+	double		step;
+	double		start_pos;
+}	t_draw;
 
-void	load_textures(t_data *data)
+static void	draw_vertical_stripe(t_data *data, t_draw *d)
 {
-	load_texture(data, &data->tex_n, data->texture_n);
-	load_texture(data, &data->tex_s, data->texture_s);
-	load_texture(data, &data->tex_e, data->texture_e);
-	load_texture(data, &data->tex_w, data->texture_w);
-}
+	int		y;
+	int		tex_y;
+	int		color;
+	double	tex_pos;
 
-t_texture	get_texture(t_data *data, int side, double wall_x)
-{
-	(void)wall_x;
-	
-	if (side == 0)
+	tex_pos = d->start_pos;
+	y = d->start;
+	while (y < d->end)
 	{
-		if (data->ray->ray_dir_x > 0)
-			return (data->tex_e);
-		else
-			return (data->tex_w);
-	}
-	else
-	{
-		if (data->ray->ray_dir_y > 0)
-			return (data->tex_s);
-		else
-			return (data->tex_n);
+		tex_y = (int)tex_pos & (d->tex.height - 1);
+		color = *(int *)(d->tex.addr + (tex_y * d->tex.line_len
+					+ d->tex_x * (d->tex.bpp / 8)));
+		my_pixel_put(&data->img, d->x, y, color);
+		tex_pos += d->step;
+		y++;
 	}
 }
 
 void	draw_textured_wall(t_data *data, t_ray *ray, int x)
 {
-	t_texture	tex;
-	double		step;
-	double		tex_pos;
-	int			y;
-	int			tex_y;
-	int			color;
+	t_draw	d;
 
-	tex = get_texture(data, ray->side, ray->wall_x);
-	step = (double)tex.height / ray->line_height;
-	tex_pos = (ray->draw_start - HEIGHT / 2 + ray->line_height / 2) * step;
-	
-	y = ray->draw_start;
-	while (y < ray->draw_end)
-	{
-		tex_y = (int)tex_pos & (tex.height - 1);
-		tex_pos += step;
-		color = *(int *)(tex.addr + (tex_y * tex.line_len + ray->tex_x * (tex.bpp / 8)));
-		my_pixel_put(&data->img, x, y, color);
-		y++;
-	}
+	d.tex = get_texture(data, ray->side, ray->wall_x);
+	d.step = (double)d.tex.height / ray->line_height;
+	d.start_pos = (ray->draw_start - HEIGHT / 2 + ray->line_height / 2)
+		* d.step;
+	d.x = x;
+	d.start = ray->draw_start;
+	d.end = ray->draw_end;
+	d.tex_x = ray->tex_x;
+	draw_vertical_stripe(data, &d);
 }
 
 void	render_walls(t_data *data)
@@ -78,13 +64,12 @@ void	render_walls(t_data *data)
 
 	render_background(data);
 	cast_all_rays(data);
-	
 	x = 0;
 	while (x < NUM_RAYS)
 	{
 		draw_textured_wall(data, &data->ray[x], x);
 		x++;
 	}
-	
-	mlx_put_image_to_window(data->mlx_ptr, data->mlx_win, data->img.img_ptr, 0, 0);
+	mlx_put_image_to_window(data->mlx_ptr, data->mlx_win,
+		data->img.img_ptr, 0, 0);
 }

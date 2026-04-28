@@ -16,10 +16,10 @@ static void	events_init(t_data *data)
 {
 	mlx_hook(data->mlx_win, DestroyNotify, SubstructureNotifyMask,
 		close_handle, data);
-	// Lou's hooks
 	mlx_hook(data->mlx_win, KeyPress, KeyPressMask, handle_keypress, data);
-	mlx_hook(data->mlx_win, KeyRelease, KeyReleaseMask, handle_keyrelease, data);
-	mlx_loop_hook(data->mlx_ptr, update_loop, data);	
+	mlx_hook(data->mlx_win, KeyRelease, 
+		KeyReleaseMask, handle_keyrelease, data);
+	mlx_loop_hook(data->mlx_ptr, update_loop, data);
 }
 
 void	win_init(t_data *data)

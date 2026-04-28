@@ -2,7 +2,17 @@
 
 SRC_PARSING = src/parsing/check_input.c src/parsing/parse_file.c src/parsing/parse_map.c src/parsing/helper.c
 
-SRC_RENDERING = src/rendering/events.c src/rendering/win_init.c src/rendering/render.c src/rendering/raycasting.c src/rendering/render_walls.c src/rendering/movement.c
+SRC_RENDERING = src/rendering/events.c \
+                src/rendering/win_init.c \
+                src/rendering/render.c \
+                src/rendering/raycasting.c \
+                src/rendering/raycasting_init.c \
+                src/rendering/raycasting_dda.c \
+                src/rendering/raycasting_utils.c \
+                src/rendering/render_walls.c \
+                src/rendering/render_texture.c \
+                src/rendering/movement.c \
+                src/rendering/movement_update.c
 
 SRC = src/main.c $(SRC_PARSING) $(SRC_RENDERING)
 

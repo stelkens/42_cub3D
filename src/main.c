@@ -16,7 +16,6 @@ int	main(int argc, char **argv)
 {
 	t_data	data;
 
-	// Lou's edit : UPDATED MAIN
 	ft_bzero(&data, sizeof(data));
 	win_init(&data);
 	arg_check(argc, argv, &data);

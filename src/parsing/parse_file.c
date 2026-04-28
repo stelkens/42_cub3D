@@ -42,7 +42,6 @@ static void	typ_dir_init(char **data_tex, char *line, t_data *data)
 and send all data to typ_dir_init function*/
 static void	parse_texture(t_data *data, char *line)
 {
-
 	if (!ft_strncmp("NO ", line, 3))
 		typ_dir_init(&data->texture_n, line + 3, data);
 	else if (!ft_strncmp("WE ", line, 3))
