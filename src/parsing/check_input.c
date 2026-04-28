@@ -28,6 +28,18 @@ static void	error_msg(char *msg, t_data *data)
 	}
 }
 
+static void	destroy_textures(t_data *data)
+{
+	if (data->tex_n.img)
+		mlx_destroy_image(data->mlx_ptr, data->tex_n.img);
+	if (data->tex_s.img)
+		mlx_destroy_image(data->mlx_ptr, data->tex_s.img);
+	if (data->tex_e.img)
+		mlx_destroy_image(data->mlx_ptr, data->tex_e.img);
+	if (data->tex_w.img)
+		mlx_destroy_image(data->mlx_ptr, data->tex_w.img);
+}
+
 void	clear_data(t_data *data, char *msg)
 {
 	error_msg(msg, data);
@@ -43,11 +55,12 @@ void	clear_data(t_data *data, char *msg)
 		ft_free_array(&data->map);
 	if (data->cp_map)
 		ft_free_array(&data->cp_map);
+	destroy_textures(data);
 	mlx_destroy_image(data->mlx_ptr, data->img.img_ptr);
 	mlx_destroy_window(data->mlx_ptr, data->mlx_win);
 	mlx_destroy_display(data->mlx_ptr);
 	free(data->mlx_ptr);
-	exit (EXIT_FAILURE);
+	exit(EXIT_FAILURE);
 }
 
 void	arg_check(int argc, char **argv, t_data *data)
