@@ -47,7 +47,7 @@ void	draw_textured_wall(t_data *data, t_ray *ray, int x)
 {
 	t_draw	d;
 
-	d.tex = get_texture(data, ray->side, ray->wall_x);
+	d.tex = get_texture(data, ray->side, ray->ray_dir_x, ray->ray_dir_y);
 	d.step = (double)d.tex.height / ray->line_height;
 	d.start_pos = (ray->draw_start - HEIGHT / 2 + ray->line_height / 2)
 		* d.step;

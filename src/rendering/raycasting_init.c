@@ -48,8 +48,8 @@ void	init_player(t_data *data)
 {
 	char	orientation;
 
-	data->player.x = data->p_pos_j + 0.5;
-	data->player.y = data->p_pos_i + 0.5;
+	data->player.x = data->p_pos_j + 0.2;
+	data->player.y = data->p_pos_i + 0.2;
 	orientation = data->map[data->p_pos_i][data->p_pos_j];
 	if (orientation == 'N')
 		set_player_n(data);
@@ -59,6 +59,6 @@ void	init_player(t_data *data)
 		set_player_e(data);
 	else if (orientation == 'W')
 		set_player_w(data);
-	data->player.move_speed = 0.05;
-	data->player.rot_speed = 0.05;
+	data->player.move_speed = 0.02;
+	data->player.rot_speed = 0.02;
 }

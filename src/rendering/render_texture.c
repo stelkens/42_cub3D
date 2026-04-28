@@ -30,19 +30,19 @@ void	load_textures(t_data *data)
 	load_texture(data, &data->tex_w, data->texture_w);
 }
 
-t_texture	get_texture(t_data *data, int side, double wall_x)
+t_texture	get_texture(t_data *data, int side, 
+	double ray_dir_x, double ray_dir_y)
 {
-	(void)wall_x;
 	if (side == 0)
 	{
-		if (data->ray->ray_dir_x > 0)
+		if (ray_dir_x > 0)
 			return (data->tex_e);
 		else
 			return (data->tex_w);
 	}
 	else
 	{
-		if (data->ray->ray_dir_y > 0)
+		if (ray_dir_y > 0)
 			return (data->tex_s);
 		else
 			return (data->tex_n);

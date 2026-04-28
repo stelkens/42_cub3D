@@ -159,7 +159,8 @@ void		calculate_texture_x(t_data *data, t_ray *ray);
 void		render_walls(t_data *data);
 void		draw_textured_wall(t_data *data, t_ray *ray, int x);
 void		load_textures(t_data *data);
-t_texture	get_texture(t_data *data, int side, double wall_x);
+t_texture	get_texture(t_data *data, int side, 
+				double ray_dir_x, double ray_dir_y);
 
 /* movement */
 int			handle_keypress(int keycode, t_data *data);
