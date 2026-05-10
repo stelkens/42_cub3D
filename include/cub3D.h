@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/28 12:00:00 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/05/10 16:35:51 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,7 @@ typedef struct s_data
 	int			parsing_fd;
 	int			color_f;
 	int			color_c;
+	int			pars_color;
 	char		*texture_n;
 	char		*texture_w;
 	char		*texture_s;

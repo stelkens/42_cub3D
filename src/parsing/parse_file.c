@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:31 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/17 11:53:03 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/05/10 16:53:07 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,9 +89,9 @@ static void	parse_color(t_data *data, char *line, char typ)
 	int		result;
 	int		j;
 
-	j = -1;
-	if ((typ == 'F' && data->color_f) || (typ == 'C' && data->color_c))
+	if (data->pars_color > 1)
 		clear_data(data, ERR_DOUBLE_IN);
+	j = -1;
 	check_color(data, line);
 	while (*line && ++j < 3)
 	{
@@ -107,6 +107,7 @@ static void	parse_color(t_data *data, char *line, char typ)
 		data->color_f = result;
 	else
 		data->color_c = result;
+	data->pars_color += 1;
 }
 
 void	parse_line(char *line, t_data *data)

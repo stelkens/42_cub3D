@@ -22,7 +22,7 @@ NAME = cub3D
 
 MINILIBFLAGS = -Llib/minilibx-linux -lmlx -lXext -lX11 -lm
 
-CFLAGS = -Wall -Wextra -Werror -Ilib/Libft_all -Iinclude
+CFLAGS = -Wall -Wextra -Werror -Ilib/Libft_all -Iinclude -Ilib/minilibx-linux
 
 DFLAG = -g
 

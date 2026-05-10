@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   movement_update.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltoscani <ltoscani@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 12:37:35 by ltoscani          #+#    #+#             */
-/*   Updated: 2026/04/28 12:37:37 by ltoscani         ###   ########.fr       */
+/*   Updated: 2026/05/10 16:55:08 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 static void	move_forward_back(t_data *data, double speed)
 {
-	if (data->keys[XK_w] || data->keys[XK_Up])
+	if (data->keys[XK_w])
 	{
 		move_player(data, data->player.dir_x * speed,
 			data->player.dir_y * speed);
 	}
-	if (data->keys[XK_s] || data->keys[XK_Down])
+	if (data->keys[XK_s])
 	{
 		move_player(data, -data->player.dir_x * speed,
 			-data->player.dir_y * speed);

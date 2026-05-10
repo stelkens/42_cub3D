@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:49:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 14:59:48 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/05/10 16:32:29 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,7 @@ void	prep_map_parse(t_data *data, char *line)
 {
 	int	i;
 
-	if (data->color_c && data->color_f
+	if (data->pars_color == 2
 		&& data->texture_e && data->texture_n
 		&& data->texture_s && data->texture_w)
 	{

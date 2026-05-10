@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 09:25:01 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 15:01:20 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/05/10 16:52:36 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	map_content(t_data *data, char *line)
 	if (!*line || (*line && *line == '\n'))
 		return (1);
 	else
-		clear_data(data, "Unknown character in map\n");
+		clear_data(data, "Unknown character in map or double color\n");
 	return (0);
 }
 
