@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 16:23:44 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 16:31:37 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/05/10 17:14:51 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	my_pixel_put(t_img *img, int x, int y, int color)
 	char	*dst;
 
 	dst = img->addr + (y * img->line_length) + (x * (img->bits_per_pixel / 8));
-	*(unsigned int *)dst = color; 
+	*(unsigned int *)dst = color;
 }
 
 void	render_background(t_data *data)

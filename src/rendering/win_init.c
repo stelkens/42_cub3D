@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 15:45:44 by tstelken          #+#    #+#             */
-/*   Updated: 2026/04/23 15:58:47 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/05/10 17:16:21 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	events_init(t_data *data)
 	mlx_hook(data->mlx_win, DestroyNotify, SubstructureNotifyMask,
 		close_handle, data);
 	mlx_hook(data->mlx_win, KeyPress, KeyPressMask, handle_keypress, data);
-	mlx_hook(data->mlx_win, KeyRelease, 
+	mlx_hook(data->mlx_win, KeyRelease,
 		KeyReleaseMask, handle_keyrelease, data);
 	mlx_loop_hook(data->mlx_ptr, update_loop, data);
 }

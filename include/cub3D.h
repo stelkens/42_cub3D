@@ -6,7 +6,7 @@
 /*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 11:34:27 by tstelken          #+#    #+#             */
-/*   Updated: 2026/05/10 16:35:51 by tstelken         ###   ########.fr       */
+/*   Updated: 2026/05/10 17:17:18 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,17 @@ typedef struct s_data
 	t_texture	tex_w;
 	int			keys[65536];
 }	t_data;
+
+typedef struct s_draw
+{
+	t_texture	tex;
+	int			x;
+	int			start;
+	int			end;
+	int			tex_x;
+	double		step;
+	double		start_pos;
+}	t_draw;
 
 /* parsing */
 void		clear_data(t_data *data, char *msg);

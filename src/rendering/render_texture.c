@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_texture.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltoscani <ltoscani@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 12:39:08 by ltoscani          #+#    #+#             */
-/*   Updated: 2026/04/28 12:39:15 by ltoscani         ###   ########.fr       */
+/*   Updated: 2026/05/10 17:15:00 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	load_textures(t_data *data)
 	load_texture(data, &data->tex_w, data->texture_w);
 }
 
-t_texture	get_texture(t_data *data, int side, 
+t_texture	get_texture(t_data *data, int side,
 	double ray_dir_x, double ray_dir_y)
 {
 	if (side == 0)

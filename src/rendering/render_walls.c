@@ -3,25 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   render_walls.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltoscani <ltoscani@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: tstelken <tstelken@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 18:16:22 by ltoscani          #+#    #+#             */
-/*   Updated: 2026/04/23 18:16:35 by ltoscani         ###   ########.fr       */
+/*   Updated: 2026/05/10 17:15:53 by tstelken         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
-
-typedef struct s_draw
-{
-	t_texture	tex;
-	int			x;
-	int			start;
-	int			end;
-	int			tex_x;
-	double		step;
-	double		start_pos;
-}	t_draw;
 
 static void	draw_vertical_stripe(t_data *data, t_draw *d)
 {
