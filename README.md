@@ -1,53 +1,113 @@
-*This project has been created as part of the 42 curriculum by ltoscani and tstelken.*
+*This project was developed as part of the 42 curriculum by ltoscani and tstelken.*
 
 # cub3D
 
-## Description:
-cub3D is a simple 3D game, built using raycasting techniques. It renders a pseudo-3D environment from a 2D map, allowing the player to navigate though a maze-like world.
+## Description
 
-## Features:
-- Raycasting-based 3D rendering
-- First-person player movement
-- Wall textures and colors
-- Keyboard controls
-- Map parsing from .cub files
+cub3D is a 3D graphical project inspired by the classic game Wolfenstein 3D. Using raycasting techniques, it transforms a 2D map into a pseudo-3D environment, allowing the player to explore a maze from a first-person perspective.
 
-## Instructions:
+The project focuses on fundamental concepts of computer graphics, raycasting, mathematical calculations, event handling, and file parsing.
 
-Copie the the minilibx Folder in to the /lib folder and compile it.
+## Features
 
-### Compile
+Raycasting Engine: Real-time rendering of a 3D perspective from a 2D map.
+Player Movement: First-person navigation through the environment.
+Wall Textures: Different textures for each cardinal direction (North, South, East, West).
+Custom Colors: Configurable floor and ceiling colors.
+Map Parsing: Reads and validates custom .cub configuration files.
+Keyboard Controls: Responsive player movement and camera rotation.
+MiniLibX: Graphics rendering and window management.
+Installation & Compilation
 
-```bash
+## Clone the repository:
+
+bash
+git clone <repository-url>
+cd cub3D
+
+
+## Compile the project using the provided Makefile:
+
+bash
 make
-```
 
-### Run
 
-```bash
-./cub3D maps/file_of_map.cub
-```
+The Makefile handles the compilation of the project, including the MiniLibX library (by 42School) and the Libft library (by @stelkens).
+
+## Usage
+
+Run the executable with a valid .cub map file:
+
+bash
+./cub3D maps/example.cub
+
+## Map Configuration
+
+The game uses .cub files to define textures, colors, and the map layout.
+
+A valid configuration file must contain the following elements:
+
+### Textures
+
+Four texture paths, one for each cardinal direction:
+
+text
+NO ./textures/north.xpm
+SO ./textures/south.xpm
+WE ./textures/west.xpm
+EA ./textures/east.xpm
+
+### Colors
+
+RGB values defining the ceiling and floor colors:
+
+text
+C 150,100,20
+F 50,50,50
+
+### Map
+
+The map consists of the following characters:
+
+Character	Description
+1	Wall
+0	Empty space
+N	Player facing North
+S	Player facing South
+E	Player facing East
+W	Player facing West
+
+The map must be fully enclosed by walls and contain exactly one player starting position.
 
 Example:
 
-```bash
-./philo maps/ok_1.cub
-```
-
-A valid map must have the .cub extension. It must include four texture paths, one for each direction, identified by NO, SO, WE, and EA (e.g., NO ./textures/north.xpm).
-
-It must also define the ceiling color using C and the floor color using F (e.g., C 150,100,20).
-
-Finally, the file must contain a map that is fully enclosed by walls, including a player start position. The player is represented by a letter (N, S, E, or W), which indicates the initial viewing direction.
-e.g.
-
-111111  
-100001  
-10N001  
-100001  
+text
+111111
+100001
+10N001
+100001
 111111
 
+## Controls
+### Key	Action
+W	Move forward
+S	Move backward
+A	Move left
+D	Move right
+←	Rotate camera left
+→	Rotate camera right
+ESC	Exit the game
 
-## Resources:
-- Linux manual pages
-- AI tools were used for debugging, mathematics and understanding key concepts. All implementation were made by the autors.
+## Screenshots
+Gameplay
+
+
+![cub3D Gameplay](screenshots/cub3D_preview.png)
+
+## Resources & Acknowledgements
+Linux manual pages
+MiniLibX documentation form the 42School
+Mathematical concepts related to raycasting and 3D projection
+AI tools were used for debugging, mathematical assistance, and understanding key concepts. All implementation and development work was carried out by the authors.
+
+Developed with C as part of the 42 curriculum.
