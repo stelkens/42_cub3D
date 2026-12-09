@@ -21,15 +21,16 @@ Installation & Compilation
 
 ## Clone the repository:
 
-bash
+``` bash
 git clone <repository-url>
 cd cub3D
-
+```
 
 ## Compile the project using the provided Makefile:
 
-bash
+```bash
 make
+```
 
 
 The Makefile handles the compilation of the project, including the MiniLibX library (by 42School) and the Libft library (by @stelkens).
@@ -38,8 +39,9 @@ The Makefile handles the compilation of the project, including the MiniLibX libr
 
 Run the executable with a valid .cub map file:
 
-bash
+```bash
 ./cub3D maps/example.cub
+```
 
 ## Map Configuration
 
@@ -51,52 +53,61 @@ A valid configuration file must contain the following elements:
 
 Four texture paths, one for each cardinal direction:
 
-text
+```text
 NO ./textures/north.xpm
 SO ./textures/south.xpm
 WE ./textures/west.xpm
 EA ./textures/east.xpm
+```
+
 
 ### Colors
 
 RGB values defining the ceiling and floor colors:
 
-text
+```text
 C 150,100,20
 F 50,50,50
+```
 
 ### Map
 
 The map consists of the following characters:
 
-Character	Description
-1	Wall
-0	Empty space
-N	Player facing North
-S	Player facing South
-E	Player facing East
-W	Player facing West
+| Character | Description |
+|-----------|-------------|
+| `1` | Wall |
+| `0` | Empty space |
+| `N` | Player facing North |
+| `S` | Player facing South |
+| `E` | Player facing East |
+| `W` | Player facing West |
 
 The map must be fully enclosed by walls and contain exactly one player starting position.
 
 Example:
 
-text
+```text
 111111
 100001
 10N001
 100001
 111111
+```
 
 ## Controls
-### Key	Action
-W	Move forward
-S	Move backward
-A	Move left
-D	Move right
-←	Rotate camera left
-→	Rotate camera right
-ESC	Exit the game
+
+| Key | Action |
+|-----|--------|
+| `W` / `↑` | Move forward |
+| `S` / `↓` | Move backward |
+| `A` | Move left |
+| `D` | Move right |
+| `←` | Rotate camera left |
+| `→` | Rotate camera right |
+| `ESC` | Exit the game |
+
+
 
 ## Screenshots
 Gameplay
@@ -105,9 +116,9 @@ Gameplay
 ![cub3D Gameplay](screenshots/cub3D_preview.png)
 
 ## Resources & Acknowledgements
-Linux manual pages
-MiniLibX documentation form the 42School
-Mathematical concepts related to raycasting and 3D projection
+Linux manual pages<br> 
+MiniLibX documentation form the 42School<br> 
+Mathematical concepts related to raycasting and 3D projection<br> 
 AI tools were used for debugging, mathematical assistance, and understanding key concepts. All implementation and development work was carried out by the authors.
 
 Developed with C as part of the 42 curriculum.
