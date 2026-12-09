@@ -42,7 +42,6 @@ static void	typ_dir_init(char **data_tex, char *line, t_data *data)
 and send all data to typ_dir_init function*/
 static void	parse_texture(t_data *data, char *line)
 {
-
 	if (!ft_strncmp("NO ", line, 3))
 		typ_dir_init(&data->texture_n, line + 3, data);
 	else if (!ft_strncmp("WE ", line, 3))
@@ -51,6 +50,8 @@ static void	parse_texture(t_data *data, char *line)
 		typ_dir_init(&data->texture_s, line + 3, data);
 	else if (!ft_strncmp("EA ", line, 3))
 		typ_dir_init(&data->texture_e, line + 3, data);
+	else if (data->parsing_color < 2)
+		clear_data(data, "Ceiling or Floor color is missing\n");
 	else
 		clear_data(data, ERR_WRONG_TYP);
 }
@@ -108,6 +109,7 @@ static void	parse_color(t_data *data, char *line, char typ)
 		data->color_f = result;
 	else
 		data->color_c = result;
+	data->parsing_color ++;
 }
 
 void	parse_line(char *line, t_data *data)

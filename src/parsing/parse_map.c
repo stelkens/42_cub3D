@@ -126,7 +126,7 @@ void	prep_map_parse(t_data *data, char *line)
 {
 	int	i;
 
-	if (data->color_c && data->color_f
+	if (data->parsing_color == 2
 		&& data->texture_e && data->texture_n
 		&& data->texture_s && data->texture_w)
 	{
